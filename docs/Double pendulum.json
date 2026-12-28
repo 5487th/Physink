@@ -1,0 +1,208 @@
+{
+  "project": {
+    "version": 1,
+    "draft": false,
+    "assembly": {
+      "parts": [
+        {
+          "id": "94eb13d7-482a-472c-9fee-c633e4b802f4",
+          "name": "Upper bob",
+          "shape": "disk",
+          "fixed": false,
+          "vertices": [],
+          "mass": 1,
+          "friction": 0.4,
+          "bounce": 0.25,
+          "vx": 0,
+          "vy": 0,
+          "fx": 0,
+          "fy": 0,
+          "angle": 0,
+          "drag": 0,
+          "width": 0.5,
+          "height": 0.5,
+          "x": 9.931851652578137,
+          "y": 4.4823619097949585,
+          "spin": 0,
+          "supplied": [
+            "mass"
+          ]
+        },
+        {
+          "id": "8610347e-62dc-4bb0-9a1b-114c3406eb9d",
+          "name": "Lower bob",
+          "shape": "disk",
+          "fixed": false,
+          "vertices": [],
+          "mass": 1,
+          "friction": 0.4,
+          "bounce": 0.25,
+          "vx": 0,
+          "vy": 0,
+          "fx": 0,
+          "fy": 0,
+          "angle": 0,
+          "drag": 0,
+          "width": 0.5,
+          "height": 0.5,
+          "x": 8.784698779876045,
+          "y": 2.8440578212169747,
+          "spin": 0,
+          "supplied": [
+            "mass"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "bd2e0b70-ea24-41a9-b034-d9a80b7c58a7",
+          "type": "rod",
+          "a": null,
+          "b": "94eb13d7-482a-472c-9fee-c633e4b802f4",
+          "x": 8,
+          "y": 5,
+          "length": 2,
+          "k": 30,
+          "damping": 0.04
+        },
+        {
+          "id": "1c6f6696-a1f8-45b2-a16e-d5bce8d2a75a",
+          "type": "rod",
+          "a": "94eb13d7-482a-472c-9fee-c633e4b802f4",
+          "b": "8610347e-62dc-4bb0-9a1b-114c3406eb9d",
+          "x": 9.931851652578137,
+          "y": 4.4823619097949585,
+          "length": 2,
+          "k": 30,
+          "damping": 0.04
+        }
+      ],
+      "floor": true,
+      "pixelsPerMeter": 48,
+      "origin": {
+        "x": 40,
+        "y": 310
+      },
+      "duration": 12
+    },
+    "id": "e9834e84-d2bc-43f1-9a41-2e595a9ef1dd",
+    "name": "Double pendulum",
+    "kind": "pendulum",
+    "p": {
+      "m": 1,
+      "m2": 1,
+      "g": 9.81,
+      "v": 0,
+      "v2": -2,
+      "angle": 75,
+      "h": 10,
+      "mu": 0.12,
+      "e": 1,
+      "k": 20,
+      "l": 2,
+      "d": 1,
+      "force": 10,
+      "drag": 0,
+      "arm": 2
+    },
+    "rolling": false,
+    "marks": [],
+    "instructions": "A double pendulum with two 2 m rods and two 1 kg bobs, starting at 75 degrees and -35 degrees.",
+    "updated": 1798488483424,
+    "source": "Sketch",
+    "explicit": [],
+    "note": "The upper bob swings from a fixed pivot. The lower bob swings from the upper bob."
+  },
+  "scene": {
+    "type": "assembly",
+    "units": "SI",
+    "angleUnits": "degree",
+    "spinUnits": "rad/s",
+    "gravity": [
+      0,
+      -9.81
+    ],
+    "unitsPerPixel": 0.020833333333333332,
+    "groundY": 0,
+    "duration": 12,
+    "objects": [
+      {
+        "id": "94eb13d7-482a-472c-9fee-c633e4b802f4",
+        "name": "Upper bob",
+        "shape": "disk",
+        "fixed": false,
+        "vertices": [],
+        "mass": 1,
+        "friction": 0.4,
+        "bounce": 0.25,
+        "vx": 0,
+        "vy": 0,
+        "fx": 0,
+        "fy": 0,
+        "angle": 0,
+        "drag": 0,
+        "width": 0.5,
+        "height": 0.5,
+        "x": 9.931851652578137,
+        "y": 4.4823619097949585,
+        "spin": 0,
+        "supplied": [
+          "mass"
+        ]
+      },
+      {
+        "id": "8610347e-62dc-4bb0-9a1b-114c3406eb9d",
+        "name": "Lower bob",
+        "shape": "disk",
+        "fixed": false,
+        "vertices": [],
+        "mass": 1,
+        "friction": 0.4,
+        "bounce": 0.25,
+        "vx": 0,
+        "vy": 0,
+        "fx": 0,
+        "fy": 0,
+        "angle": 0,
+        "drag": 0,
+        "width": 0.5,
+        "height": 0.5,
+        "x": 8.784698779876045,
+        "y": 2.8440578212169747,
+        "spin": 0,
+        "supplied": [
+          "mass"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "bd2e0b70-ea24-41a9-b034-d9a80b7c58a7",
+        "type": "rod",
+        "a": null,
+        "b": "94eb13d7-482a-472c-9fee-c633e4b802f4",
+        "x": 8,
+        "y": 5,
+        "length": 2,
+        "k": 30,
+        "damping": 0.04
+      },
+      {
+        "id": "1c6f6696-a1f8-45b2-a16e-d5bce8d2a75a",
+        "type": "rod",
+        "a": "94eb13d7-482a-472c-9fee-c633e4b802f4",
+        "b": "8610347e-62dc-4bb0-9a1b-114c3406eb9d",
+        "x": 9.931851652578137,
+        "y": 4.4823619097949585,
+        "length": 2,
+        "k": 30,
+        "damping": 0.04
+      }
+    ],
+    "confidence": null,
+    "assumptions": [
+      "Planar rigid bodies. Polygon vertices are local to each object. Unmarked values are inferred or defaults.",
+      "The upper bob swings from a fixed pivot. The lower bob swings from the upper bob."
+    ]
+  }
+}
