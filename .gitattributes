@@ -1,0 +1,2 @@
+# Preserve the exact bytes checked by tools/verify.mjs on Windows.
+public/vision/opencv-4.13.0.js text eol=lf

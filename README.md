@@ -1,190 +1,227 @@
-# Physink
-
-**[Open Physink](https://physink.vercel.app)** to start drawing or explore examples. For Qwen, run **Start Physink.bat** on this PC, then choose **Local AI → Connect to this PC** on the site. Choose **Allow this tab** in the local window and keep it open. Windows downloads are under **Local AI → Setup and downloads**. See [connections and privacy](docs/AI.md).
-
-The studio shows the command bar, Tutor and AI badge only while connected. Open **Settings** to connect later. You can still draw, run simulations and view equations and graphs without an AI session.
-
-Try the [double pendulum](docs/Double%20pendulum.json) using **Examples → Import JSON**. With the command bar open, type **Make a double pendulum** to review a separate experiment or **Add a double pendulum** to extend your scene. Physink builds both rods directly. One joins the fixed pivot to the upper bob and the other joins the two moving bobs. You can specify the masses and lengths in order, such as “Make a double pendulum with 2 m and 1.5 m rods and 1 kg and 2 kg bobs.”
-
-For a new web release, run `npm run web`. Deploy only the folder printed by that command, recorded in `qa/web-path.txt`. It contains the browser app, Windows Lite ZIP and a server function. Keep the project root, local model files and QA artifacts private. The production function uses a server-only `PHYSINK_SESSION_SECRET` of 32 random bytes encoded as hex. The existing Vercel project already has it configured.
+# <img src="public/mark.svg" width="38" alt=""> Physink
 
 **Draw it. Simulate it. Understand it.**
 
-A local drawing studio, physics laboratory and learning assistant for the AIGen Hackathon 2026 in Ethiopia.
+Physink turns a sketch or a notebook photo into an editable 2D physics experiment. Draw a ramp, release a marble, then change the slope and compare the two runs. The physics engine runs in your browser. You can draw, simulate, inspect equations and export results without an account or AI.
 
-## Start on this PC
+Built for the AIGen Hackathon 2026 in Ethiopia, with **English and Amharic** controls and classroom materials.
 
-1. Open `C:\Users\adam Asteway\Desktop\Physink`.
-2. Double-click **Start Physink.bat**. Leave the server console open while working.
-3. The launcher opens [Physink on this computer](http://127.0.0.1:4317/). If an earlier version is running on port 4317, the updated studio uses [127.0.0.1 on port 4319](http://127.0.0.1:4319/). Use the address shown by the launcher. Browser saves are separate per port.
-4. For a blank studio, choose **Start drawing**. **Explore without AI** opens a schoolyard football experiment. Both work offline without keys or a model.
+**[Open Physink](https://physink.vercel.app/)** · [Watch the two-minute demo](Physink%20Demo.mp4?raw=1) · [Download Windows Lite](https://physink.vercel.app/downloads/physink-lite.zip) · [Get the classroom PDF](docs/Physink-Classroom.pdf)
 
-Stop the server with Ctrl+C in its console. The Desktop project contains the source, tests, dependencies, a production build and the installed CPU model.
+[![Physink demo. A sketched marble rolls down a ramp and strikes a row of blocks.](docs/physink-demo.jpg)](Physink%20Demo.mp4?raw=1)
 
-For another Windows PC with Node.js 24 or newer, extract one entire archive, including node_modules. Neither edition needs npm install. Use one copy at a time. They share the same address and browser storage on a given PC.
+[First experiment](#your-first-experiment) · [Demo projects](#recreate-the-demo) · [Local Qwen](#connect-local-qwen) · [Run from source](#run-from-source) · [Troubleshooting](#troubleshooting)
 
-| Windows edition | Included |
+## Your first experiment
+
+1. [Open the lab](https://physink.vercel.app/) and choose **Start drawing**. Choose **Open marble sketch** in the drawing guide to load a ramp, marbles, blocks and a hanging spring.
+2. Predict how many blocks will fall. Draw another circle above the ramp, leaving space between the outlines. The top of the hatched strip marks ground level.
+3. Click **Simulate**. In **Review your scene**, compare **Original** with **Traced outlines**. Select the new disc, set its mass to **3.5 kg** and check that the ramp is fixed.
+4. Choose **Run experiment**. Pause at the first collision. Select a marble and open **Graphs** to see how its speed changed. **Equations** shows how measured quantities enter the calculation.
+5. Choose **What if?** to compare two setups on the same clock. Change one variable in B and replay. **Keep B as a new project** saves the variation separately.
+
+For a ready-made comparison, choose **Explore examples** on the website, open **Schoolyard free kick** and press **What if?**. The first flight uses Earth gravity and the second uses lunar gravity. Turn on **Match spatial scales** to compare distances directly.
+
+## Recreate the demo
+
+The [demo video](Physink%20Demo.mp4?raw=1) includes the current website, an approved connection to a Windows PC and an actual local Qwen response. The wait for the response is shortened.
+
+To open a project below, download the JSON file. On GitHub, use **Download raw file** if the file opens as text. In Physink, choose **Examples → Import JSON**, select the file and press **Play**. For an unprocessed sketch, choose **Simulate** first.
+
+| Time | Try it yourself | What to look for |
+| --- | --- | --- |
+| 0:00 | Draw a triangular ramp and a circle above it. | Identify the point on the speed graph where the disc reaches the floor. |
+| 0:16 | [Original marble sketch](docs/Marble%20cascade%20sketch.json) or [reviewed starting scene](docs/Marble%20cascade.json) | Add a third marble. Does its mass change how many blocks fall? |
+| 0:28 | [Connect local Qwen](#connect-local-qwen) | Approve one website tab from the PC. |
+| 0:40 | [Double pendulum](docs/Double%20pendulum.json) | Follow the lower bob as its pivot moves with the upper bob. |
+| 0:50 | With AI connected, open **Tutor**. | Ask “How is velocity different from speed?” and check the arrow and speed readout. |
+| 0:59 | **Schoolyard free kick → What if?** | Which ball is still rising when the other lands? |
+| 1:08 | **Examples → Labs → Float or sink?** | Compare equal volumes of wood and aluminium. |
+| 1:14 | [Four springs](docs/experiments/four-springs.json) | Each mass is 1.5 kg and each spring is 21 N/m. Damping increases from left to right. |
+| 1:22 | [Five springs in a chain](docs/experiments/spring-chain.json) | Start with one moving mass and track the disturbance through the other three. |
+| 1:29 | [Six rope pendulums](docs/experiments/pendulum-wave.json) | The bobs start at the same angle. Shorter pendulums complete each swing sooner. |
+| 1:37 | **Examples → Labs → Two ropes, one load** | Choose **Live**, pause, select the left rope, choose **Cut rope** and resume. |
+| 1:48 | [Three pendulums coupled by two springs](docs/experiments/coupled-pendulums.json) | Change the spring stiffness. How long does it take the third bob to respond? |
+| 1:54 | **Export** | Save an editable project, measurements or a picture. |
+
+The [classroom pack](docs/Physink-Classroom.pdf) has English and Amharic student pages and a teacher key. It covers the three built-in labs, including **Which settles first?**, a two-spring comparison you can investigate with **Graphs → Height**.
+
+## Build and inspect a scene
+
+- **Draw** with a mouse, pen or touch. Closed outlines can become moving bodies. Open rails and triangular ramps normally become supports. Add labels such as `2 kg`, `28°`, `3 m/s` or `8 N`. Use an arrow to indicate direction.
+- **Import a notebook diagram** by pasting, dropping or opening an image. Try the [sample photo](docs/Notebook%20ramp.png) and [editable notebook project](docs/Notebook%20ramp.json). Leave space between handwriting and outlines. Use **Labels read** to correct a value or its target. Typed measurements take priority.
+- **Attach and edit** ropes, springs, rods, pins and pulleys. Use **Advanced** for joint limits, damping, collision settings, forces, materials and water. Group objects to edit them together or choose **Merge rigid body** to make them move as one.
+- **Split** puts the sketch beside the simulation. **Simulate** runs a reviewed setup you can restart, pause, step and scrub. **Live** lets you grab, throw, draw and change properties during motion. Use **Save current state as start** to preserve a live pose.
+- **Inspect** speed, acceleration, forces and energy for a selected body. A fixed trial, its graphs and its exported measurements use the same samples. **Textbook model** offers idealized lessons on projectiles, free fall, ramps, pendulums, springs, collisions, friction, pulleys, circular motion and torque.
+
+### What the simulation represents
+
+Physink uses metres, kilograms and seconds. Positive y points up. The interface shows angles in degrees. Custom scenes support up to 32 bodies and 24 connections. Recorded custom runs last 1–20 seconds, sampled at 120 Hz. Live scrubbing keeps a recent 20-second history.
+
+The geometry and assumptions matter. A drawn disc and a solid sphere have different rotational inertia. A slack rope can tighten suddenly, producing a higher peak tension than a static calculation predicts. Water is a two-dimensional approximation. Check the scale, units, labels and attachments before interpreting a result. See the [editor guide](docs/Editor.md) and [numerical methods](docs/Architecture.md).
+
+## Connect local Qwen
+
+The **Physics lab** works on its own. The command bar, AI suggestions, **Tutor** and the model badge appear only while an AI connection is active. You can connect through **Settings** without closing a project.
+
+### Install on Windows once
+
+1. Use a Windows x64 PC with Node.js 24 or newer. Download [Physink Lite](https://physink.vercel.app/downloads/physink-lite.zip) ([SHA-256](https://physink.vercel.app/downloads/physink-lite.zip.sha256)) or choose **Local AI → Setup and downloads** on the website.
+2. Extract the entire ZIP, including `node_modules`. Double-click **Start Physink.bat** and keep its console open. The packaged app includes its dependencies. A Git clone follows the [source instructions](#run-from-source).
+3. In the **local app**, choose **Local AI → Download and install**. The optional download is about 1.98 GB. Allow 2.1 GB of free space for the model and runtime. 8 GB of RAM is recommended.
+4. Physink verifies the model, its vision projector and the llama.cpp CPU runtime. If Qwen is already installed in this copy, skip the download. Choose **Connect and continue** to use it directly in the Windows app.
+
+The local model is **Qwen3.5 2B Q4_K_M**. Once installed, it can run offline without an API key. **Settings → Manage local models** provides pause, resume, verification, repair and removal. See the [component manifest](docs/Components.md) for file details.
+
+### Pair the website with this PC
+
+1. Run **Start Physink.bat** on the same PC as your browser. Leave the launcher running.
+2. On **[physink.vercel.app](https://physink.vercel.app/)** choose **Local AI → Connect to this PC**. From an open project, start in **Settings → Local AI**.
+3. Check that the local approval window names `physink.vercel.app`. Choose **Allow this tab** and leave the window open. Return to the website and look for the **Qwen** badge and **Local Qwen** in the command bar.
+4. To end this tab’s connection, choose **Disconnect** in the approval window or close it. Reloading either page ends the link. After 15 minutes without an AI request, pair again.
+
+The website exchanges requests with the approved window through a browser message channel. The Windows app runs inference on the PC. Local Qwen requests bypass the hosted AI endpoint. Only the official website can pair. Preview deployments and other domains can use the physics lab.
+
+### Try a command
+
+Press **Ctrl+K** while connected. Type `@` to pick an object from the current scene. Review any proposed changes before applying them. One undo reverses an applied batch.
+
+| Request | Result to check |
 | --- | --- |
-| [Physink Lite.zip](Physink%20Lite.zip) | The studio, all physics, local OpenCV reader, calculated guide and eligible online options. Add Qwen later if needed. |
-| [Physink Full.zip](Physink%20Full.zip) | All Lite features plus the pinned Qwen3.5 2B and llama.cpp CPU runtime for offline inference on Windows x64. |
+| `Make a double pendulum with 2 m and 1.5 m rods and 1 kg and 2 kg bobs` | Review a new experiment with a fixed pivot, an upper bob and a lower bob. |
+| `Add a double pendulum` | Preview adding the pair to the current scene. |
+| `Set its mass to 4 kg` | Select a body first, then check the object and new value in the preview. |
+| `How is velocity different from speed?` | Compare the explanation with the direction arrow and the measured speed. |
 
+Physink has a dedicated builder for double pendulums. It connects the upper bob to the fixed pivot and the lower bob to the upper one. You can also [import the same type of setup](docs/Double%20pendulum.json) with AI disconnected. The physics engine calculates the motion. AI interpretations and explanations can be wrong, so check them against the scene and equations.
 
-### Choose how to interpret diagrams
+## Privacy and offline use
 
-See [AI engines, access rules and verification](docs/AI.md). No AI starts at launch. The app stays at the loopback address even when an online provider is selected. Only connect an account you are allowed to use. **Settings → Switch provider** ends the active connection and opens the provider picker. Use **Disconnect** to stay in the model-free lab. Your drawing stays open. A failed request offers local tracing and manual review. Physink never switches to a second AI provider by itself.
+| Mode | Where it runs | What leaves the device |
+| --- | --- | --- |
+| Physics lab | The browser traces sketches and photos, solves motion and draws graphs. | The lab can run without sending project data to an AI provider. |
+| Local Qwen | The Windows app runs inference on the same PC, including when paired with the website. | Model installation downloads files. Local inference keeps sketches and questions on the PC. |
+| Hack Club AI | An optional online connection using your own eligible account and key. | Submitted images, labels, geometry, instructions, selected objects, recent chat and measurements may reach Hack Club AI, OpenRouter and the model provider. |
+| Managed Mistral | Available only on configured local installations with approved school access. | Submitted material goes to the configured online service. Check the school’s rules before use. |
 
-| Option | How it works |
+**Connecting and submitting are separate actions.** Testing a connection checks access without sending your experiment. When an online model is connected, **Simulate**, commands and Tutor can submit data. Keep names, personal details and credentials out of drawings, prompts and projects. Physink does not silently switch providers.
+
+The website uses a tab-specific encrypted cookie for the Hack Club session. The Windows server keeps the credential in memory for that tab. Choose **Settings → Disconnect** before leaving a shared computer. **Switch provider** keeps your drawing open. See [connections, privacy and installation recovery](docs/AI.md).
+
+For a classroom without reliable internet, extract Windows Lite in advance. The local launcher serves the app, fonts and OpenCV reader. Supported browsers can also reopen a cached production build after a successful first load. Process a sample photo while online to cache the optional vision files, then test offline on the classroom device.
+
+## Save and share
+
+Physink autosaves to IndexedDB in the current browser profile. Open **Examples → Saved** to revisit projects. The hosted site, local ports and different browser profiles have separate libraries. Pairing Qwen does not sync them. Export before clearing browser data, changing PCs or closing a private session.
+
+| Export | Use it for |
 | --- | --- |
-| **Hack Club AI** | The default online choice on this PC. A personal free service for [eligible teens 13–18](https://hackclub.com/privacy-and-terms) with [usage rules and limits](https://docs.ai.hackclub.com/guide/rules.html). Enter your own authorized key only in the app's masked field. Select **Connect and continue**. No local model is needed. Never share access. |
-| **Local AI** | On this PC, the selector opens on Local AI. Choose **Connect and continue** to run the installed Qwen3.5 2B vision and language model in llama.cpp. No key or internet is needed. Nothing is uploaded. Disconnecting stops inference for all tabs of this local server. |
-| **Start drawing** or **Explore without AI** | Trace drawings, label shapes, run experiments and explore equations. No model, internet connection or account is required. |
-| **Managed connection** | Mistral appears only on a local installation with approved institutional access. |
+| **Experiment · JSON** | Preserve editable strokes, imported images and the accepted setup. Reopen with **Examples → Import JSON**. |
+| **Measurements · CSV** | Plot the numerical samples in a spreadsheet or compare different bodies. |
+| **Simulation · PNG** | Add the current view to a report or lesson. |
 
-#### Personal online access
+Review images and text in exported projects before sharing. The live playback history is temporary. Choose **Save current state as start** before exporting if you want to restart from a particular live state.
 
-The [Hack Club dashboard](https://ai.hackclub.com/) manages an eligible student's own credentials. Connect checks the account and selects a compatible Qwen vision model from the service's current model list. No experiment is submitted during that check. Physink clears the input and holds the key in the local server's memory for this tab. It is excluded from project data, logs, caches and exports. The session ends on disconnect, server shutdown or 15 minutes of inactivity. Closing or reloading the page requests disconnection. The timeout covers unexpected browser exits. Use **Disconnect** before leaving a shared computer.
-
-Online interpretation needs internet. Pressing **Simulate** can send the cropped sketch or photo, geometry hints, labels and typed description through Hack Club AI and OpenRouter to the model provider. Tutor can send a question, recent chat and a numerical summary of the selected experiment. Providers may retain request information. Keep personal information and secrets out of all projects and questions. Only the local physics engine calculates playback. Cloud adapters were verified with fixtures. Only public model metadata was checked live.
-
-#### School access
-
-
-The school evaluation option uses Mistral Small. The school must control [API access and the necessary permissions](https://legal.mistral.ai/terms/commercial-terms-of-service/), [Free mode for evaluation](https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them) and any necessary guardian consent. The school must check its actual account tier and data settings. Physink cannot independently verify billing status. There is no automatic upgrade or fallback to a paid service.
-
-**Cloud AI → Mistral → Connect and continue** validates an available institution connection. Simulate then sends a cropped drawing or imported diagram, approximate geometry, labels and the typed prompt to Mistral. Tutor sends the question, short chat history and numerical scene context. [Free mode data may be used for training](https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models). Use only approved, non-personal material. Use Settings → Disconnect to change providers. Reviewing locally while an online request is in progress cancels the request but cannot retract content already sent.
-
-The [Gemini API terms](https://ai.google.dev/gemini-api/terms) exclude apps directed at or likely to be used by under-18s. The [Puter developer agreement](https://puter.com/developer-agreement) also requires developers to be at least 18. This student-facing build leaves out both integrations. Keep secrets out of drawings, notes and titles.
-
-#### Local AI manager
-
-This PC already has a verified local model. On a compatible Windows x64 machine with missing files, choose **Local AI → Download and install** on first launch or use **Settings → Manage local models**. Nothing downloads on startup. A fresh install transfers 1,976,858,103 bytes from the [pinned model and runtime sources](docs/Components.md). Budget at least 2.1 GB of free space and preferably 8 GB RAM or more. The panel checks available storage and reports bytes, transfer rate and an estimated time when it can measure speed.
-
-**Pause** keeps the partial files for a later **Resume**, including after a server restart. **Cancel download** discards the staged transfers. With the launcher running, a transfer can continue while you draw. **Verify & repair** checks the files and can download missing or damaged components. The installer checks SHA-256 before publishing any file and runs an inference check after installation. Disconnect local AI before removal. **Uninstall → Confirm removal** deletes matching installation files. Modified files are preserved. The lab and saved projects remain available.
-
-### Build an experiment from your own shapes
-
-1. Choose **New**, then draw two circles above a triangle. Add upright rectangles at the low end and a horizontal line under them. Try **Open marble sketch** in the drawing guide for the original 13 strokes used in the ten-body test.
-2. Watch **Live trace** count bodies, surfaces and links. Closed outlines become movable bodies. Triangular ramps, long platforms and open rails usually stay fixed. Draw a spring or rope towards the body it connects to. Add a nearby text label such as **2 kg**, **28°**, **3 m/s** or **8 N**. Use an arrow to specify the direction. A lone downward arrow represents gravity.
-3. Click **Simulate**. Correct the shape interpretation in **Review your scene**. Select an object on the diagram or by name and change its properties. Open **Size & position → Body shape** to correct a disc or block. Drag misplaced bodies, set a block to fixed, add a link, change the drawing scale or choose a different gravity. A teal dot marks given values. Check the other values and any AI suggestions. **Review now without AI** is available while the optional model is running.
-4. Choose **Run experiment**. Use **Split** to keep the ink visible. **Live** lets you draw, erase, throw and change physical properties while a scene runs. Choose **Save current state as start** to make a live pose repeatable. Recorded and textbook experiments also support restart and time scrubbing. Select a body to inspect its actual velocity, acceleration and energy. Use **Graphs** to compare two bodies. CSV includes every body in the run. When adding another mark, material edits to single-stroke bodies stay linked to their marks. A new typed measurement takes priority. Check positions and links after retracing.
-5. **Textbook model** opens the separate idealized lessons. These include a sliding block and a solid rolling sphere on a ramp. A disc in the drawn scene has the rotational inertia of a flat disc. You can see that physical difference in the acceleration.
-
-**Notebook photos and handwriting.** Paste, drop or upload one diagram and select **Simulate**. A local browser worker loads the bundled OpenCV reader on demand, corrects detectable page perspective, filters lines and shadows and traces outlines. A TypeScript tracer runs if the worker or WebAssembly is unavailable. It also works without an AI account. Try isolated values with kg, °, N or m/s, leaving some white space between labels and outlines. Switch between **Original** and **Traced outlines**. Click the original to magnify it and use the arrow keys to inspect details. Select a **Labels read** chip in the review to correct the number and its target. A handwritten reading is an estimate. An explicit typed measurement wins. Complex notation, arbitrary handwriting and crowded diagrams may need manual correction. The original photo and strokes remain editable.
-
-For an editable starting point, import [the marble sketch](docs/Marble%20cascade%20sketch.json) or [the reviewed scene](docs/Marble%20cascade.json) from **Examples → Import JSON**. More test material includes [a freehand notebook](docs/Notebook%20ramp.json) and its [PNG image](docs/Notebook%20ramp.png).
-
-When revisiting a reviewed sketch, **Simulate** keeps your edited scene. To try a different interpreter, choose **Settings → Switch provider**, connect, return to **Draw** and use **Analyze again**. With AI disconnected, **Trace again** reads the original outlines locally. The current scene stays intact until you accept the new result. **Cancel** leaves the old setup in place.
-
-### Three quick experiments
-
-Open **Examples → Labs**. **Lab sheet · PDF** downloads a [three-page classroom pack](docs/Physink-Classroom.pdf) with English and Amharic student pages and a teacher key. Each experiment is an editable scene. The preview animates on hover or keyboard focus when motion is enabled. Press **Play** for a repeatable trial or **Live** to intervene.
-
-- **Float or sink?** Compare equal-volume wood and aluminium blocks. Change the density of the sinking block during Live playback.
-- **Two ropes, one load** Compare tension in a pair of supports. Cut one and watch the load swing.
-- **Which settles first?** Graph the height of two identical masses on differently damped springs.
-
-### Inspect the result
-
-- Open **Equations** to inspect a numerical substitution. Select a fixed triangular ramp for its angle and an ideal sliding prediction. Select a spring-loaded body to inspect stored energy and elastic force. Select a suspended load to compare slack and measured tension. When water is present, compare a full-immersion prediction with the measured motion. With a connected model, open **Tutor** and try “Show measurements”, “Give me a practice question”, “Make gravity half as strong” or “Use Moon gravity”. Review the change in motion before choosing **Apply**. 
-- Open **Schoolyard free kick** from Examples, click **What if?** and play. B uses lunar gravity by default with an Earth baseline. Turn on **Match spatial scales** to compare distances directly. Edit A and B separately. Choose **Keep B as a new project** to retain the temporary variant.
-- Choose English or Amharic in the toolbar or Settings. Low-bandwidth mode reduces image resolution, animation and playback redraws.
-
-## Live physics editor
-
-See [Using the live studio](docs/Editor.md) for the ground, connected objects, independent layers, springs, water, 2D approximations and classroom examples. You can build a new experiment from your own shapes. Starter projects are optional.
-
-Choose **Advanced** for detailed body, collision, water and joint controls. Drag across empty paper to select a group. Shift-click adds or removes an item. The hatched line in Draw is the ground collision surface. Its height, width, friction, restitution and visibility are editable.
-
-With a connected model, press Ctrl+K to use the command bar. Type @ to choose objects. Ask for measurements, request a change or compare two setups. An edit preview needs your approval and can be undone as one action. Conversations stay in memory and reset when you switch providers. Follow-up edits can send geometry, selection, measurements and recent exchanges to the chosen online engine. They do not attach the original photo again.
-
-## Save and reopen
-
-Autosave writes to IndexedDB on this computer. Click Save or press Ctrl+S at any time. Open **Examples → Saved** for previous work, renaming, duplication and deletion. Use the same browser profile and local port. Private browsing and clearing site data can erase experiments. Export a JSON backup before moving computers or clearing your profile.
-
-The installed project store and export files include imported pictures, strokes, text and any accepted scene. Review them before sharing. The on-device modes work without sending these materials to a remote provider. Both online connections follow the disclosures above.
-
-On supported browsers the production app caches built assets after first load. Internet access can be disconnected. Keep the local Express process running for AI. Browser offline emulation can block requests even to loopback. The built-in lab, saved experiments and calculations can reopen from cache after a successful first load. For a cached session without the launcher, first process a photo to cache the optional OpenCV assets. With the launcher running these files are available locally even on a new offline computer.
-
-## Keyboard controls
+<details>
+<summary><strong>Keyboard shortcuts</strong></summary>
 
 | Keys | Action |
 | --- | --- |
-| V, P, E | Select, pencil, eraser |
+| V, P, E | Select, draw, erase |
 | L, R, C, G | Line, rectangle, circle, triangular ramp |
-| A, S, O, T | Arrow, spring, rope, label |
-| H or hold Space while dragging | Pan the drawing |
+| A, S, O, T | Arrow, spring, rope, text |
+| H or hold Space and drag | Pan the drawing |
 | I or Ctrl+V | Import or paste an image |
 | +, −, 0 | Zoom in, zoom out, fit |
-| Shift while drawing | Constrain a rectangle or ellipse to equal dimensions |
-| Arrow keys, Shift+arrows | Nudge a selected object by 1 or 10 units |
-| Ctrl+D, Delete | Duplicate or delete the selection |
-| Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut and paste between drawings in the same studio tab |
+| Shift-click | Add or remove an item from the selection |
+| Arrow keys, Shift+arrows | Nudge by one or ten units |
+| Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut or paste a selection in the same studio tab |
+| Ctrl+D, Delete | Duplicate or delete |
 | Ctrl+G, Ctrl+Shift+G | Group or ungroup |
-| Ctrl+J, Ctrl+Shift+J | Join strokes into one outline or separate the original strokes |
-| Ctrl+K | Focus the command bar while connected |
-| Ctrl+Z, Ctrl+Y | Undo and redo |
-| Ctrl+S, Ctrl+Enter | Save and review the drawing |
+| Ctrl+J, Ctrl+Shift+J | Join or separate strokes |
+| Ctrl+Z, Ctrl+Y | Undo or redo |
+| Ctrl+S, Ctrl+Enter | Save or review the drawing |
 | Space in simulation | Play or pause |
-| ? | Keyboard reference |
+| Ctrl+K | Focus the command bar while connected |
+| ? | Open the keyboard reference |
 
-Select a shape to resize it with the handles, rotate it with the upper handle or drag to reposition. Double-click existing text to edit it. Imported photos are reduced to a maximum long edge of 1800 pixels, or 960 in low-bandwidth mode. For best recognition, crop the notebook to one high-contrast diagram and include units.
+</details>
 
-## Source and verification
+## Run from source
 
-The installed runtime is Node.js 24.18.0. Use Node 24 or later with npm. Chrome was used for browser tests. Node 24 executes the backend TypeScript directly. From the project directory in PowerShell, the following commands are available.
+Install **Node.js 24 or newer**, npm and Git. From a terminal, run the following commands.
 
-| Command | Purpose |
+```sh
+git clone https://github.com/5487th/Physink.git
+cd Physink
+npm ci
+npm run build
+npm start
+```
+
+Open [http://127.0.0.1:4317](http://127.0.0.1:4317/) and leave the terminal running. Stop the server with **Ctrl+C**. On Windows, `npm.cmd` also works in PowerShell. After editing the frontend, rebuild and refresh the browser. Restart the server after backend changes.
+
+The source checkout includes the OpenCV reader. The optional model, CPU runtime, generated ZIPs and installed dependencies are excluded from Git. The physics lab needs no environment variables or model download.
+
+### How it works
+
+| Stage | Implementation |
 | --- | --- |
-| `node tools/verify.mjs` | Check the app and verify model hashes when installed. Add `--local` to require the model, or `--lab-only` after intentional removal |
-| `npm.cmd run check` | Strict TypeScript checks |
-| `npm.cmd test` | Physics, input validation, commands and persistence fixtures |
-| `npm.cmd run build` | Check types, build production assets and generate the offline worker |
-| `npm.cmd start` | Serve the production build locally without opening a browser |
-| `npm.cmd run e2e` | Browser controls, persistence, gestures and responsive layout checks |
-| `npm.cmd run worksheet` | Regenerate the local A4 lab sheet and plot from the three actual setups before building |
-| `npm.cmd run test:shapes` | Custom drawing, photo tracing, physics, export, offline reload, demo, performance and scene limits |
-| `npm.cmd run test:guide` | Model-free drawing and offline calculations, including a ten-body scene |
-| `npm.cmd run test:pc` | Check hosted pairing, rejection, cancellation and visibility of assistant controls with a QA build and isolated test responses |
-| `npm.cmd run test:pc:live` | Check the deployed website against the running Windows app and its installed model in a fresh Chrome profile |
-| `npm.cmd run test:switch` | Same original sketch across the personal online fixture and real on-device Qwen |
-| `npm.cmd run test:student` | Personal online flow using isolated development fixtures with local AI disabled |
-| `npm.cmd run test:editor` | Ground, hierarchy, editing while running, clipboard, inspector, joints, water, command previews and undo |
-| `npm.cmd run test:commands` | Real local Qwen requests for contextual edits |
-| `npm.cmd run test:installer` | Disposable installation with small test files, including interrupted transfers and repair |
-| `npm.cmd run test:installer:local` | Full-size offline installation into a disposable directory. Requires the pinned local model, projector, original `tools/llama.zip` and at least 2.3 GB of free space |
-| `npm.cmd run test:recognition` | Label reading, corrections, rough photos, offline fallback and a timed comparison with the earlier tracer |
-| `npm.cmd run package:windows` | Rebuild both launchable ZIPs. Full requires the verified local AI files on disk |
-| `npm.cmd run test:full` | Extract and verify Full, run browser tests and load its included Qwen model |
-| `npm.cmd run lite` | Build the lightweight Windows ZIP, leaving the full installation in place |
-| `npm.cmd run test:lite` | Extract that archive in QA, verify dependencies, run the demo and online contract fixtures |
-| `npm.cmd run test:school` | Isolated development fixtures for the school API contract. No remote request |
-| `npm.cmd run test:cache` | Test two successive offline updates and a broken installation in a disposable profile |
-| `npm.cmd run test:playback` | Check Pause at normal and reduced CPU speed, single steps, 20 seconds of live data, offline water playback, worker fallback and the three labs |
-| `npm.cmd run test:a11y` | Automated WCAG checks across the primary views |
-| `npm.cmd run test:ai` | Exercise the installed CPU model with drawings, an imported image, prompts and tutor questions |
-| `npm.cmd run test:visual` | Capture browser review images in the local qa folder |
+| Draw and recognize | [React and Konva editor](src/Drawing.tsx), [OpenCV worker](src/photo.worker.ts), [label reader](src/labelOCR.ts) and [measurements](src/measurements.ts) turn strokes and imported diagrams into editable geometry. |
+| Review | [Project schemas](src/schema.ts), [assemblies](src/assembly.ts) and the [scene builder](src/Builder.tsx) validate bodies, links and parameters before a run. |
+| Simulate | [Textbook solvers](src/physics.ts), the [Planck world](src/world.ts), [constraints](src/constraints.ts) and [water model](src/liquid.ts) produce the measurements. |
+| Display and persist | [Scene rendering](src/Board.tsx), [analysis](src/Analysis.tsx) and the [project library](src/library.ts) handle playback, graphs, equations and saved experiments. |
+| Connect | The [web tab](src/pcLink.ts) and [approval window](src/PairWindow.tsx) handle pairing. [Express](server/index.ts) serves the local build. The [hosted function](server/web.ts) handles the online connection. |
 
-Tests run in disposable browser profiles. The isolated QA build on port 4318 keeps browser tests separate from active work. The AI process is shared between local tabs of a server. The test runner starts and stops its own local server when needed. Use `npm.cmd ci` only if dependencies are missing or corrupted. Reinstalling dependencies requires internet access. Normal launch uses the included dependencies.
+### Tests and verification
+
+Run the checks from the project root. Browser suites use Chrome through Playwright. The QA runner uses port 4318 so tests can run separately from a local studio. Run the browser suites one at a time.
+
+| Command | Coverage |
+| --- | --- |
+| `npm run check` | TypeScript checks |
+| `npm test` | Mechanics, recognition, validation, commands and persistence |
+| `npm run verify -- --lab-only` | Check the built lab and bundled OpenCV files without requiring Qwen |
+| `npm run verify -- --local` | Also require and verify the pinned local AI files |
+| `npm run e2e` | Drawing, gestures, comparisons, equations, labs and layout |
+| `npm run test:pc` | Pairing, refusal, expiry, AI visibility, ground alignment and double pendulum creation with fixtures |
+| `npm run test:pc:live` | Exercise the official website and a running Windows installation with Qwen installed |
+| `npm run test:editor` | Live editing, joints, water, commands, clipboard and undo |
+| `npm run test:playback` | Pause, stepping, live history and playback under load |
+| `npm run test:recognition` | Diagram tracing, label assignment and corrections |
+| `npm run test:a11y` | Automated accessibility checks |
+
+See [package.json](package.json) for the full command list and [verification notes](docs/Verification.md) for test scope and limitations.
+
+### Package and deploy
+
+| Command | Output |
+| --- | --- |
+| `npm run lite` | A launchable `Physink Lite.zip` with the application and production dependencies |
+| `npm run full` | A `Physink Full.zip` with the verified local model, projector and CPU runtime. These files must already be installed. |
+| `npm run package:windows` | Both Windows editions |
+| `npm run test:lite` or `npm run test:full` | Extract and test the corresponding archive |
+| `npm run web` | A separate Vercel deployment directory containing the browser app, Windows Lite ZIP, checksum and hosted API |
+
+For Vercel, deploy **only the directory printed by `npm run web`**. Its path is also written to `qa/web-path.txt`. The [staging script](tools/web.mjs) generates the deployment configuration. Keep the source tree, QA files, credentials and local model weights out of the deployment.
+
+The hosted Hack Club connection requires a server-side `PHYSINK_SESSION_SECRET` containing 32 random bytes encoded as 64 hexadecimal characters. Store it in the deployment environment. The physics lab works without it. Website-to-PC pairing is restricted to `https://physink.vercel.app`.
 
 ## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
-| Browser cannot connect | Start the launcher and wait for the listening message. Check that port 4317 is available. Use the IPv4 address above |
-| Online connection failed | Check the internet connection and provider access. For a rejected key, use the service dashboard. For rate or daily limits, continue without AI or switch to the installed model in Settings |
-| On-device model unavailable | Check **Settings → Manage local models** and the [model files](docs/Components.md). Close memory-heavy applications. Built-in simulations still run |
-| On-device model takes time to load | First connection loads roughly 1.95 GB of model files. Inference is CPU-based. Wait for completion or cancel. The model unloads after 15 idle minutes |
-| Recognition is uncertain | Use a high-contrast image and separated outlines. Check the shape count, fix any missing body, and type measurements with units. The review lets you correct material properties and positions |
-| Nothing moves | Check time, velocity, gravity, friction and initial conditions. A stationary or fully resisted experiment can have zero travel |
-| Saved work seems missing | Use the original browser and profile. Open Examples → Saved. A localhost hostname and an IP address have separate browser storage |
-| UI appears out of date | After rebuilding, close old tabs and reopen the address. Refresh once more if a new service worker has just installed |
-| Amharic response is weak | Use Equations and the measured values. Local generative models can make language and physics errors |
+| No chat bar or Tutor | This is normal in the physics lab. Connect through **Settings** to enable AI controls. |
+| Qwen is installed, but the site cannot connect | Start the Windows launcher on the same PC. Use the official website, allow its popup and keep the approval window open. Check the port under **Setup and downloads**. |
+| The launcher opens port 4319 | An earlier Physink version may be running on 4317. Use the address printed by the launcher and choose the matching port on the website. |
+| The model is missing or slow | Check **Manage local models → Verify & repair**. The first connection loads the model into memory. You can continue drawing while it loads. |
+| The drawing looks wrong | Separate overlapping outlines, check the scale and review labels, fixed bodies and link endpoints. Use **Trace again** offline or **Analyze again** while connected. |
+| A saved project is missing | Return to the original browser profile, site and port. Transfer between them with JSON export and import. |
+| Old controls still appear | Close other Physink tabs, reopen the current address and refresh after the updated service worker installs. |
 
-## Further reading
+## More resources
 
-- [Printable two-page hackathon handout and presenter script](docs/Physink%20Demo.pdf)
-- [Architecture, assumptions and numerical methods](docs/Architecture.md)
-- [Hackathon description and timed 90-second demo](docs/Hackathon.md)
-- [Development log and limitations](docs/Development.md)
-- [Third-party files and hashes](docs/Components.md)
-- [Verification notes](docs/Verification.md)
+- [Live editor and classroom activities](docs/Editor.md) · [AI setup and data flow](docs/AI.md)
+- [Hackathon presenter notes](docs/Hackathon.md) · [Printable demo handout](docs/Physink%20Demo.pdf)
+- [Architecture and assumptions](docs/Architecture.md) · [Development notes](docs/Development.md)
+- [Third-party components and hashes](docs/Components.md) · [llama.cpp license](docs/llama.cpp-MIT.txt)
